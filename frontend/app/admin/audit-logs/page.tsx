@@ -22,13 +22,30 @@ const TARGET_TYPE_COLORS: Record<string, string> = {
   system: 'bg-green-50 text-green-700',
 };
 
+function formatValue(v: any): string {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+
 function formatDetails(details?: Record<string, any>): string {
   if (!details) return '—';
   const entries = Object.entries(details).filter(([, v]) => v !== undefined && v !== null);
   if (entries.length === 0) return '—';
-  return entries
-    .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`)
-    .join(' · ');
+
+  const parts: string[] = [];
+  for (const [k, v] of entries) {
+    if (typeof v === 'object' && !Array.isArray(v)) {
+      // Flatten one level: updates: { status: 'archived' } → "status: archived"
+      const inner = Object.entries(v as Record<string, any>)
+        .filter(([, iv]) => iv !== undefined && iv !== null)
+        .map(([ik, iv]) => `${ik.replace(/_/g, ' ')}: ${formatValue(iv)}`);
+      if (inner.length > 0) parts.push(...inner);
+    } else {
+      parts.push(`${k.replace(/_/g, ' ')}: ${formatValue(v)}`);
+    }
+  }
+  return parts.length > 0 ? parts.join(' · ') : '—';
 }
 
 export default function AuditLogsPage() {
