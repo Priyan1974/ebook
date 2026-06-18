@@ -1,0 +1,70 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: 'class',
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        ink: {
+          50:  '#F2F1EF',
+          100: '#E5E3DF',
+          200: '#CAC6BF',
+          300: '#B0A99F',
+          400: '#958C7F',
+          500: '#7A6F60',
+          600: '#615740',
+          700: '#4A4130',
+          800: '#322C20',
+          900: '#1A1710',
+          950: '#0D0C08',
+        },
+        amber: {
+          50:  '#FFF9EC',
+          100: '#FFF2D4',
+          200: '#FFE5A9',
+          300: '#FFD47E',
+          400: '#FFC453',
+          500: '#F5A623',
+          600: '#D4870E',
+          700: '#A3650A',
+          800: '#724507',
+          900: '#412604',
+        },
+        paper: '#FAFAF8',
+        canvas: '#F5F4F1',
+        slate: {
+          50:  '#F8F9FA',
+          100: '#F1F3F5',
+          200: '#E9ECEF',
+          300: '#DEE2E6',
+          400: '#CED4DA',
+          500: '#ADB5BD',
+          600: '#868E96',
+          700: '#495057',
+          800: '#343A40',
+          900: '#212529',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Lora', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      boxShadow: {
+        'card': '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+        'card-hover': '0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06)',
+        'modal': '0 20px 60px rgba(0,0,0,0.15)',
+      },
+      borderRadius: {
+        'xl': '12px',
+        '2xl': '16px',
+        '3xl': '24px',
+      },
+    },
+  },
+  plugins: [],
+};
